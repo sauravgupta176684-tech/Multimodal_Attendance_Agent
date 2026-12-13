@@ -1,4 +1,3 @@
-import librosa
 import numpy as np
 import os
 
@@ -21,7 +20,7 @@ class AudioAnalyzer:
                 # Assuming 16-bit PCM
                 y = np.frombuffer(audio_data, dtype=np.int16).astype(np.float32) / 32768.0
             else:
-                y = audio_data
+                y = np.asarray(audio_data, dtype=np.float32)
 
             if len(y) == 0:
                 return None
@@ -30,15 +29,19 @@ class AudioAnalyzer:
             rms = float(np.sqrt(np.mean(y ** 2)))
             db = float(20 * np.log10(rms + 1e-6))
 
-            # 2. Speech vs Silence detection via energy threshold
+            # 2. Speech vs Silence detection via frame energy
             frame_length = 512
             hop_length = 256
-            rms_frames = librosa.feature.rms(y=y, frame_length=frame_length, hop_length=hop_length)[0]
-            active_frames = np.sum(rms_frames > 0.01)
-            speech_ratio = float(active_frames / len(rms_frames)) if len(rms_frames) > 0 else 0.0
+            frames = [y[i:i+frame_length] for i in range(0, len(y) - frame_length + 1, hop_length)]
+            if frames:
+                rms_frames = np.array([np.sqrt(np.mean(f ** 2)) for f in frames])
+                active_frames = np.sum(rms_frames > 0.01)
+                speech_ratio = float(active_frames / len(rms_frames))
+            else:
+                speech_ratio = 0.0
 
             # 3. Sound activity pattern / Zero Crossing Rate
-            zcr = float(np.mean(librosa.feature.zero_crossing_rate(y=y)))
+            zcr = float(np.mean(np.abs(np.diff(np.sign(y)))) / 2.0) if len(y) > 1 else 0.0
 
             is_speaking = speech_ratio > 0.15 and db > -45.0
 
