@@ -1,4 +1,8 @@
-from core.audio_analysis import AudioAnalyzer
+import sys
+import os
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from core.engagement_scorer import EngagementScorer
 from core.llm_insights import InsightGenerator
 from core.ai_suggestions import AISuggestionEngine
@@ -9,7 +13,6 @@ from core.analytics_service import AnalyticsService
 
 def run_multimodal_pipeline():
     """End-to-end verification pipeline integrating Vision, Audio, AI, and Analytics modules."""
-    audio_analyzer = AudioAnalyzer()
     scorer = EngagementScorer()
     insight_gen = InsightGenerator()
     suggestion_engine = AISuggestionEngine()
@@ -17,7 +20,6 @@ def run_multimodal_pipeline():
     teacher_service = TeacherProfileService()
     analytics_service = AnalyticsService()
 
-    # Simulated live session metrics
     vision_metrics = {"present_count": 2, "total_students": 2, "attention_score": 0.85}
     audio_metrics = {"speech_ratio": 0.45, "activity_detected": True, "noise_db": -44.0}
 
