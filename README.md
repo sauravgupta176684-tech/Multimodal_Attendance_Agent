@@ -16,12 +16,20 @@ An AI-powered classroom intelligence system that combines vision metrics, audio 
 
 ## Output Screenshots
 
-### Dashboard Overview & Attention Trend
-![Dashboard Overview](screenshots/dashboard_1.png)
+### 1. Live Classroom Monitor & Face Detection
+![Live Classroom Monitor](screenshots/dashboard_1.png)
 
-### AI Insights & Teaching Recommendations
-![AI Insights](screenshots/dashboard_2.png)
+### 2. Teacher Profile & Effectiveness Insights
+![Teacher Profile](screenshots/dashboard_2.png)
 
+### 3. Session Analytics & Trends
+![Session Analytics](screenshots/dashboard_3.png)
+
+## How to Run Locally
+```bash
+pip install streamlit pandas
+python backend/main.py
+python -m streamlit run dashboard.py
 ## How to Run Locally
 ```bash
 pip install streamlit pandas
